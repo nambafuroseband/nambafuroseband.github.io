@@ -1,0 +1,176 @@
+/* =========================================
+   1. GLOBAL STYLES & THEME
+   ========================================= */
+body {
+    background-color: rgb(238, 213, 255); /* Original light purple */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* =========================================
+   2. NAVIGATION MENU
+   ========================================= */
+.nav-menu {
+    background-color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+    padding: 20px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #8c00ff; /* Purple accent */
+    font-weight: bold;
+    margin: 0 15px;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+}
+
+.nav-menu a:hover {
+    color: red;
+}
+
+/* =========================================
+   3. MAIN LAYOUT (FLEXBOX)
+   ========================================= */
+.profile-container {
+    display: flex;
+    flex-direction: row;      /* Default: Side-by-side */
+    align-items: flex-start;  
+    justify-content: center;
+    gap: 40px;                
+    padding: 40px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   4. PORTRAIT IMAGE STYLING
+   ========================================= */
+.profile-photo {
+    flex: 0 0 auto;
+}
+
+.profile-photo img {
+    width: 350px;             
+    height: auto;             /* Preserves portrait ratio */
+    border-radius: 8px;       
+    border: 6px solid white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* =========================================
+   5. CONTENT & TYPOGRAPHY
+   ========================================= */
+.profile-details {
+    flex: 1;
+    width: 100%; /* Ensures table uses available space */
+}
+
+.name-heading {
+    color: red;
+    font-size: 3rem;
+    margin: 0 0 15px 0;
+}
+
+/* Accent boxes for statements and lists */
+.personal-statement, .business-list {
+    text-align: left;
+    font-weight: bold;
+    color: blue;
+    line-height: 1.8;
+    margin-top: 25px;
+    padding-left: 20px;
+    border-left: 5px solid #8c00ff;
+}
+
+.business-list {
+    list-style-position: inside;
+}
+
+/* =========================================
+   6. EDUCATION TABLE FIXES
+   ========================================= */
+.education-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.education-table th, .education-table td {
+    padding: 12px;
+    text-align: left;
+    border: 1px solid #eee;
+}
+
+.education-table th {
+    background-color: #8c00ff;
+    color: white;
+    text-transform: uppercase;
+}
+
+/* =========================================
+   7. CONTACT FORM STYLING
+   ========================================= */
+.contact-form input, .contact-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* Critical for layout alignment */
+}
+
+.submit-btn {
+    background-color: #8c00ff;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.submit-btn:hover {
+    background-color: red;
+}
+
+/* =========================================
+   8. FOOTER
+   ========================================= */
+footer {
+    background-color: blue;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    font-weight: bold;
+}
+
+/* =========================================
+   9. RESPONSIVE / TABLE FIX
+   ========================================= */
+/* This section handles small screens AND ensures the table 
+   on education.html doesn't get squashed */
+
+@media (max-width: 900px) {
+    .profile-container {
+        flex-direction: column; /* Stack vertically */
+        align-items: center;
+    }
+
+    .profile-photo img {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    /* Makes tables scrollable horizontally on very small phones */
+    .profile-details {
+        overflow-x: auto; 
+    }
+}
